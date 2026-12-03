@@ -2594,10 +2594,10 @@ function PrintableQuestionContent({ question }: { question: QuestionRecord }) {
           {viewBlocks.map((block, index) => block.type === "view" ? (
             <div key={index} className="coaching-print-viewbox">
               {block.showTitle ? <div className="coaching-print-viewbox-title">{"<보기>"}</div> : null}
-              <KaTeXRenderer content={block.text} viewBoxes={false} />
+              <KaTeXRenderer content={block.text} viewBoxes={false} expandWideMath={false} />
             </div>
           ) : (
-            <KaTeXRenderer key={index} content={block.text} viewBoxes={false} />
+            <KaTeXRenderer key={index} content={block.text} viewBoxes={false} expandWideMath={false} />
           ))}
         </div>
       ) : null}
@@ -2704,6 +2704,7 @@ function PrintableSheet({
                                 <span className="coaching-print-option-label font-black text-slate-600">{option.label}</span>
                                 <ContentRenderer
                                   viewBoxes={false}
+                                  expandWideMath={false}
                                   imagePlacement="after"
                                   contentType={option.contentType}
                                   text={option.text}
@@ -2785,6 +2786,7 @@ function PrintableAnswerSheet({ sheet }: { sheet: PrintSheet }) {
               {question.explanation || question.explanationImage ? (
                 <div className="coaching-answer-explanation">
                   <ContentRenderer
+                    expandWideMath={false}
                     contentType={question.explanationContentType}
                     text={question.explanation}
                     image={question.explanationImage}
